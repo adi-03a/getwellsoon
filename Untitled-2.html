@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get Well Soon My Love ❤️</title>
+
+<style>
+body{margin:0;height:100vh;display:flex;justify-content:center;align-items:center;font-family:Segoe UI;background:linear-gradient(135deg,#ffd1e8,#ffe6f5,#e4d1ff);overflow:hidden}
+
+.card{position:relative;background:rgba(255,255,255,0.75);backdrop-filter:blur(15px);padding:45px;border-radius:35px;text-align:center;width:90%;max-width:520px;box-shadow:0 25px 60px rgba(0,0,0,0.2);z-index:5}
+
+h1{color:#ff3f81;margin-bottom:5px}
+.subtitle{color:#ff6fa5;font-style:italic;margin-bottom:20px}
+
+#msg{min-height:130px;font-size:18px;color:#444;line-height:1.7}
+
+button{border:none;padding:13px 22px;border-radius:18px;margin:7px;font-size:16px;cursor:pointer;color:white;transition:.35s}
+button:hover{transform:scale(1.12);box-shadow:0 10px 25px rgba(0,0,0,0.25)}
+
+.hug{background:#ff4d88}
+.kiss{background:#ff7eb3}
+.love{background:#9c6bff}
+.play{background:#ff9f43}
+
+.footer{margin-top:25px;font-size:24px;color:#ff3f81;animation:pulse 2s infinite}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.1)}100%{transform:scale(1)}}
+
+.fall{position:absolute;top:-60px;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+
+/* LOVE POPUP */
+.popup{
+position:fixed;
+bottom:40px;
+left:50%;
+transform:translateX(-50%) scale(0);
+background:#ff4d88;
+color:white;
+padding:15px 25px;
+border-radius:30px;
+font-size:18px;
+box-shadow:0 15px 35px rgba(0,0,0,0.3);
+animation:popupAnim 2.5s forwards;
+z-index:50
+}
+
+@keyframes popupAnim{
+0%{transform:translateX(-50%) scale(0);opacity:0}
+20%{transform:translateX(-50%) scale(1.1);opacity:1}
+80%{transform:translateX(-50%) scale(1);opacity:1}
+100%{transform:translateX(-50%) scale(0.8);opacity:0}
+}
+
+.heartFloat{
+position:absolute;
+font-size:22px;
+animation:floatUp 2s forwards
+}
+
+@keyframes floatUp{
+0%{opacity:1;transform:translateY(0) scale(1)}
+100%{opacity:0;transform:translateY(-120px) scale(2)}
+}
+
+</style>
+</head>
+
+<body onclick="heartExplosion(event)">
+
+<audio id="music" loop>
+<source src="song.mp3" type="audio/mp3">
+</audio>
+
+<div class="card">
+<h1>Get Well Soon My Love ❤️</h1>
+<div class="subtitle">Even distance cannot reduce my care for you 🌙</div>
+
+<div id="msg"></div>
+
+<div>
+<button class="play" onclick="playSong()">▶ Play Our Song 🎵</button>
+<button class="hug" onclick="hug(event)">Send Hug 🤗</button>
+<button class="kiss" onclick="kiss(event)">Send Kiss 💋</button>
+<button class="love" onclick="love(event)">Shower Love ❤️</button>
+</div>
+
+<div class="footer">I Love You Forever ❤️</div>
+</div>
+
+<script>
+
+let text="Bhavve asa tula bara nasta tr mala khup vatta ki mi tujhya javal asyla tujhi kalji ghyala tujhe laad purvayla tula ajun prem krylaa🥹🫂♥️ , jari apn durr aslo tri mi ithun kalji krnyacha mnjhe golya jevan srva time vr zala ka he vicharu shkto jvl nslo tri I LOVEE YOUU SOO MUCH AND ALWAYSS WILL BHAVEE🥹🫂♥️. ani ha ata mujjor pana chalnar nahi ha golya time vr ghyachya lvkr bara vhaycha ahe n aplyala, lvkr bari hoo chann kalji ghe swatachi, Get well soon BHAVE ❤️";
+let i=0;
+function type(){if(i<text.length){document.getElementById("msg").innerHTML+=text.charAt(i);i++;setTimeout(type,38)}}
+type();
+
+function playSong(){document.getElementById("music").play()}
+
+function showPopup(message,color){
+let pop=document.createElement("div");
+pop.className="popup";
+pop.style.background=color;
+pop.innerHTML=message;
+document.body.appendChild(pop);
+setTimeout(()=>pop.remove(),2500);
+}
+
+function floatHearts(x,y,count){
+for(let i=0;i<count;i++){
+let h=document.createElement("div");
+h.className="heartFloat";
+h.innerHTML="❤️";
+h.style.left=(x+Math.random()*60-30)+"px";
+h.style.top=(y+Math.random()*20)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),2000);
+}
+}
+
+function hug(e){
+showPopup("Tight Warm Hug Sent 🤗❤️","#ff4d88");
+floatHearts(e.clientX,e.clientY,8);
+}
+
+function kiss(e){
+showPopup("Soft Romantic Kiss Delivered 💋✨","#ff7eb3");
+floatHearts(e.clientX,e.clientY,10);
+}
+
+function love(e){
+showPopup("Infinite Love Showered On You ❤️🌸⭐","#9c6bff");
+floatHearts(e.clientX,e.clientY,15);
+}
+
+function heartExplosion(e){
+let heart=document.createElement("div");
+heart.className="heartFloat";
+heart.innerHTML="❤️";
+heart.style.left=e.clientX+"px";
+heart.style.top=e.clientY+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),2000);
+}
+
+for(let s=0;s<40;s++){let star=document.createElement("div");star.className="fall";star.innerHTML="⭐";star.style.left=Math.random()*100+"vw";star.style.fontSize=(15+Math.random()*25)+"px";star.style.animationDuration=(5+Math.random()*6)+"s";document.body.appendChild(star)}
+
+for(let f=0;f<30;f++){let fl=document.createElement("div");fl.className="fall";fl.innerHTML="🌸";fl.style.left=Math.random()*100+"vw";fl.style.fontSize=(20+Math.random()*30)+"px";fl.style.animationDuration=(6+Math.random()*6)+"s";document.body.appendChild(fl)}
+
+</script>
+
+</body>
+</html>
